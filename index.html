@@ -59,24 +59,7 @@ nav .scroll{display:flex;gap:2px;padding:8px max(4vw,10px);max-width:1100px;marg
 nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10px 13px;border-radius:999px;font-size:15px}
 nav a:hover{background:var(--card)}
 .scroll{overflow-x:auto}
-/* stamps */
-.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.sp{position:relative;background:var(--bg);border:2px dashed var(--line);border-radius:16px;padding:14px 12px;text-align:center;cursor:pointer;min-height:118px;font:inherit;color:var(--ink);display:flex;flex-direction:column;justify-content:center;gap:2px}
-.sp b{font-size:16px;line-height:1.3}.sp small{color:var(--mute);font-size:13px}
-.sp .stamp{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:4px solid var(--red);color:var(--red);display:grid;place-items:center;font-family:Jua,sans-serif;font-size:20px;transform:rotate(-14deg) scale(1.6);opacity:0;pointer-events:none;transition:.25s;background:color-mix(in srgb,var(--bg) 40%,transparent)}
-.sp[aria-pressed=true]{border-style:solid;border-color:var(--red)}
-.sp[aria-pressed=true] .stamp{opacity:.9;transform:rotate(-14deg) scale(1)}
-@media(prefers-reduced-motion:reduce){.sp .stamp{transition:none}html{scroll-behavior:auto}}
-.score{font-family:Jua,sans-serif;font-size:22px;margin:0 0 14px}
-/* weather */
-.wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
-.wd{background:var(--card);border-radius:16px;padding:16px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;align-items:center}
-.wd svg{grid-row:span 3;width:56px;height:56px}
-.wd b{font-size:16px}.wd .tp{font-family:Jua,sans-serif;font-size:28px;line-height:1.1;white-space:nowrap}
-.wd .tp span{color:var(--mute);font-size:20px}.wd small{color:var(--mute);font-size:14px}
-.wd.today{outline:3px solid var(--red)}
-.now{font-family:Jua,sans-serif;font-size:22px;margin:0 0 14px}
-.wear{margin-top:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* days */
 .day{border:2px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden;background:var(--bg)}
 .day.today{border-color:var(--red);box-shadow:0 0 0 4px var(--tip)}
@@ -146,7 +129,7 @@ footer b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--i
 <div class="wrap">
   <span class="kicker">장가네 원정대 · 2026 겨울</span>
   <h1>장가네<br><span>일본여행</span></h1>
-  <p class="sub">엄마 · 아빠 · 아들, 셋이 가는 도쿄 3박 4일. 일정, 교통카드, 면세, 준비물까지 이 페이지 하나면 끝!</p>
+  <p class="sub">엄마 · 아빠 · 아들, 도쿄 3박 4일 가이드북</p>
   <div class="ticket">
     <div class="tmain">
       <div class="leg"><span class="tag">가는 날</span><span class="big">김포 15:50 → 하네다</span><small>12월 2일 (수) · 아시아나 OZ1045 · 도착 약 18:00</small></div>
@@ -160,136 +143,8 @@ footer b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--i
 </header>
 
 <nav aria-label="바로가기"><div class="scroll">
-  <a href="#weather">날씨</a><a href="#stamp">도장판</a><a href="#plan">일정</a><a href="#kamakura">가마쿠라</a><a href="#suica">Suica</a><a href="#airport">공항</a><a href="#tax">면세·세관</a><a href="#pack">준비물</a><a href="#help">비상·매너</a>
+  <a href="#pack">준비물</a><a href="#plan">스케줄</a><a href="#kamakura">가마쿠라</a><a href="#suica">Suica</a><a href="#airport">공항</a><a href="#tax">면세·세관</a><a href="#help">비상·매너</a>
 </div></nav>
-
-<section class="band" id="weather"><div class="wrap">
-<h2>도쿄 날씨</h2>
-<p class="lead mute s">긴자 기준 실시간 예보 (Open-Meteo). 페이지를 열 때마다 새로 받아와요.</p>
-<p class="now" id="wxnow">날씨 불러오는 중…</p>
-<div class="wx" id="wx"></div>
-<p class="tip wear" id="wear"><b>옷차림</b> 12월 평년: 낮 12~14℃, 아침저녁 4~6℃. 경량 패딩 + 니트 + 목도리면 충분해요.</p>
-</div></section>
-
-<section class="band alt" id="stamp"><div class="wrap">
-<h2>장가네 도장 깨기</h2>
-<p class="lead mute">가본 곳·먹은 것을 누르면 도장이 쾅! 이 폰에 저장돼요.</p>
-<p class="score" id="score">0 / 0 도장</p>
-<div class="stamps" id="stamps"></div>
-</div></section>
-
-<section class="band" id="plan"><div class="wrap">
-<h2>일정표</h2>
-<p class="lead mute s">12월 도쿄 날씨: 낮 12~14℃, 아침저녁 4~6℃, 대체로 맑음. 해는 16:30쯤 져요 → 바깥 구경은 오후 4시 전에!</p>
-<div id="days"></div>
-</div></section>
-
-<section class="band alt" id="kamakura"><div class="wrap">
-<h2>가마쿠라 가는 법 (둘째 날)</h2>
-<p class="lead">해안공원 → 고시고에 → 슬램덩크 건널목 → 하치만궁 순서로 보려면, <b>후지사와로 들어가서 가마쿠라로 나오는 한 바퀴</b>가 정답. 되돌아가는 길이 없어요.</p>
-<div class="legend"><span><i style="background:var(--blue)"></i>JR (Suica 찍고 탑승)</span><span><i style="background:var(--green)"></i>에노덴 (작은 초록 전철)</span><span><i style="background:var(--red)"></i>내려서 구경</span></div>
-<div class="route" id="route" tabindex="0" aria-label="가마쿠라 이동 경로"></div>
-<div class="grid">
-  <div class="card"><h3>① 긴자 → 후지사와</h3>
-    <p><b>신바시역</b>(숙소에서 도보 10~15분 또는 택시)에서 <b>JR 도카이도선</b> 「藤沢 후지사와」 방면. 약 50분, 약 1,000엔.</p>
-    <p class="s mute">8시 전후는 출근 지옥. 8:45 이후가 편해요. 2층 <b>그린차</b>(지정석칸)는 Suica로 추가요금 내고 앉아서 갈 수 있어요.</p></div>
-  <div class="card"><h3>② 에노덴 타고 동쪽으로</h3>
-    <p>후지사와역에서 <b>에노덴</b> 환승. 3번 이상 내리니 <b>1일권 「노리오리군」</b>(약 800엔, 역 발매기·현금)이 이득. 그냥 Suica로 타도 돼요.</p>
-    <p class="s mute">10~12분 간격. 오후·주말엔 꽉 차니 오전에 타기.</p></div>
-  <div class="card"><h3>③ 가마쿠라 → 긴자</h3>
-    <p>가마쿠라역에서 <b>JR 요코스카선</b> 「東京 도쿄」 방면 → <b>신바시</b> 하차. 약 55분, 약 950엔, 한 번에!</p>
-    <p class="s mute">부모님 지치셨으면 돌아올 땐 그린차 추천.</p></div>
-</div>
-<p class="tip" style="margin-top:16px"><b>슬램덩크 건널목 매너</b> — 주민들 생활도로예요. 차도에 서서 찍지 말고 인도에서 짧게. 안내 직원이 있으면 따르기.</p>
-</div></section>
-
-<section class="band" id="suica"><div class="wrap">
-<h2>Suica 교통카드 (실물 카드로!)</h2>
-<p class="lead">엄마·아빠 폰이 <b>안드로이드</b>라 모바일 Suica를 못 써요 (한국 안드로이드폰은 일본 교통카드 칩이 없음). 그래서 <b>셋 다 실물 카드</b>로 가요. 한 장으로 여러 명 못 찍으니 <b>1인 1장</b>!</p>
-<div class="grid">
-  <div class="card"><h3>어디서 사나요?</h3>
-    <ol>
-      <li><b>하네다 제3터미널 도착층</b> — 도쿄모노레일 타는 곳 근처 <b>Welcome Suica 발매기</b>. 보증금 없음, 28일 유효.</li>
-      <li>발매기 줄이 길면 → <b>게이큐선 매표기</b>에서 <b>PASMO</b>(보증금 500엔) 사도 똑같이 쓰여요.</li>
-      <li>한국에서 미리 사고 싶으면 → 클룩 등에서 예약 후 공항 수령. 단, <b>수령 카운터가 18:30쯤 닫는 곳</b>이 많고 우리는 18:00 도착이라 빠듯해요. 발매기 구매가 더 확실.</li>
-    </ol></div>
-  <div class="card"><h3>얼마 넣나요?</h3>
-    <table class="stack"><thead><tr><th>언제</th><th>1인 충전액</th></tr></thead><tbody>
-      <tr><td>공항에서 살 때</td><td><b>3,000엔</b></td></tr>
-      <tr><td>가마쿠라 가는 아침</td><td><b>+2,000엔</b></td></tr>
-      <tr><td>부족할 때</td><td>역 발매기 「チャージ」 / 편의점 계산대</td></tr>
-    </tbody></table>
-    <p class="s mute" style="margin-top:10px">충전은 <b>현금(엔화)</b>이 기본. 남은 돈은 편의점·자판기에서 써서 털고 오기.</p></div>
-  <div class="card"><h3>타는 법 &amp; 꿀팁</h3>
-    <ul>
-      <li>개찰구 오른쪽 파란 원에 <b>"삑"</b> 대고 통과.</li>
-      <li>길찾기는 <b>구글 지도</b>가 노선·출구 번호까지 알려줘요.</li>
-      <li>긴자 ↔ 롯폰기: <b>히비야선</b> 한 번에 약 10분.</li>
-      <li>긴자 ↔ 츠키지: 히비야선 1~2정거장 or 도보 15분.</li>
-      <li>편의점·자판기·코인로커도 Suica로 결제 가능.</li>
-      <li>다리 아프면 택시 (<b>GO</b> 앱). 3명이면 가까운 거리는 지하철과 큰 차이 없어요.</li>
-    </ul></div>
-</div>
-</div></section>
-
-<section class="band alt" id="airport"><div class="wrap">
-<h2>하네다 공항 ↔ 긴자</h2>
-<div class="grid">
-  <div class="card"><h3>도착 (12/2 수, 약 18:00)</h3>
-    <ol>
-      <li>입국심사 · 세관 — <b>Visit Japan Web QR</b> 3명 것 미리 캡처.</li>
-      <li>도착 로비에서 <b>Suica 3장</b> 구매·충전. 필요하면 세븐뱅크 ATM에서 엔화 인출.</li>
-      <li><b>게이큐선(京急)</b> 「하네다공항 제3터미널」역 → <b>도에이 아사쿠사선 직통</b> 열차면 <b>히가시긴자</b>까지 한 번에 약 30분, 약 600엔.</li>
-      <li>직통이 아니면 <b>센가쿠지</b>에서 맞은편 아사쿠사선으로 환승.</li>
-      <li>숙소 도착 약 20:00.</li>
-    </ol>
-    <p class="s mute">숙소에서 가장 가까운 역은 예약 확인서 주소로 구글 지도에서 확인 (<a href="https://www.google.com/maps/search/?api=1&query=MIMARU+TOKYO+GINZA">지도 열기</a>). 캐리어 3개 + 피곤하면 공항 택시도 방법 (약 6,000~8,000엔대).</p></div>
-  <div class="card"><h3>출발 (12/5 토, 20:05 비행기)</h3>
-    <ol>
-      <li>오전 체크아웃 → <b>숙소에 짐 맡기기</b>.</li>
-      <li>16:30 숙소에서 짐 찾기.</li>
-      <li>17:00 히가시긴자에서 게이큐 직통 「羽田空港 하네다공항」행 → <b>제3터미널</b>.</li>
-      <li><b>17:30 공항 도착</b> — 이번엔 <a href="#tax">면세 환급 절차</a>가 생겨서 평소보다 일찍!</li>
-      <li>면세 확인 → 체크인 → 출국심사 → 면세점·저녁.</li>
-    </ol></div>
-  <div class="card"><h3>공항에서 살 것</h3>
-    <ul>
-      <li>도쿄 바나나 (도쿄 한정 맛)</li>
-      <li>로이스 생초콜릿 (보냉백 같이)</li>
-      <li>프레스 버터 샌드</li>
-      <li>시로이 코이비토 · 킷캣 한정판</li>
-      <li>출국장 「에도코지」 식당가에서 마지막 라멘·스시</li>
-    </ul>
-    <p class="s mute">약·화장품·과자 대량 구매는 시내 돈키호테·드럭스토어가 더 싸요. 공항은 선물용 과자 위주로.</p></div>
-</div>
-</div></section>
-
-<section class="band" id="tax"><div class="wrap">
-<h2>면세(택스프리) 받는 법</h2>
-<p class="lead">2026년 11월 1일부터 일본 면세가 <b>"일단 세금 내고, 출국할 때 돌려받는"</b> 방식으로 바뀌었어요. 매장에서 바로 10% 빼주던 옛날 방식은 끝! (공항 면세점은 예전처럼 바로 면세)</p>
-<ol class="steps">
-  <li><div><h3>매장에서 결제</h3><p><b>여권 실물</b>을 보여주고 "택스프리 오네가이시마스". 세금 포함 가격으로 결제하고, 면세 영수증을 받아요. 보통 한 매장 하루 <b>5,000엔(세전) 이상</b>일 때 해당돼요.</p></div></li>
-  <li><div><h3>환급 방법 정하기</h3><p>돌려받을 방법(결제한 카드로 환급 · 앱 · 공항에서 현금 등)은 <b>매장마다 달라요</b>. 결제할 때 꼭 물어보고, 수수료가 있는지도 확인. 그라프처럼 비싼 건 <b>결제 카드로 환급</b>이 제일 깔끔해요.</p></div></li>
-  <li><div><h3>물건은 그대로 들고 가기</h3><p>사용·개봉하지 말고, 영수증과 함께 <b>기내 가방</b>에. 세관에서 영수증 단위로 확인해서, 한 개라도 없으면 그 영수증 전체 환급이 안 될 수 있어요.</p></div></li>
-  <li><div><h3>하네다에서 체크인 전에 세관</h3><p>출국 로비(짐 부치기 전)의 <b>면세 절차 단말기 / 세관 확인 구역</b>에서 여권을 찍어요. <b>초록 = 끝</b>, <b>빨강 = 세관 직원에게 물건 보여주기</b>. 위치를 모르면 안내데스크에 "택스 리펀드"라고 물어보기.</p></div></li>
-  <li><div><h3>환급 받기</h3><p>세관 확인이 끝나면 매장(또는 대행사)이 정한 방법으로 환급. 카드 환급은 며칠~몇 주 걸릴 수 있어요. 영수증 사진은 꼭 찍어두기.</p></div></li>
-</ol>
-
-<h2 style="margin-top:40px">한국 들어올 때 (인천·김포 세관)</h2>
-<div class="grid" style="margin-top:14px">
-  <div class="card"><h3>면세 한도</h3>
-    <ul><li>1인당 <b>미화 800달러</b> + 술 2병(2L·400달러 이하) + 향수 100mL + 담배 1보루</li>
-      <li>한도는 <b>사람마다 따로</b>. 비싼 물건 하나를 셋이 나눠 쓸 수는 없어요.</li></ul></div>
-  <div class="card"><h3>넘으면 자진신고</h3>
-    <ul><li>비행기에서 주는 <b>여행자 휴대품 신고서</b> 작성, 또는 「여행자 세관신고」 앱으로 모바일 신고</li>
-      <li>자진신고하면 세금 <b>30% 감면</b>(최대 20만원)</li>
-      <li>신고 안 하고 걸리면 <b>가산세 40%</b></li>
-      <li>입국장에서 「신고 물품 있음」 쪽으로 → 세금 내고 통과</li></ul></div>
-  <div class="card"><h3>얼마 나올지 미리 계산</h3>
-    <p>보석·시계·명품 가방은 관세 + 개별소비세 + 부가세가 붙어서 생각보다 커요. <a href="https://www.customs.go.kr">관세청</a> 「여행자 휴대품 예상세액 조회」로 미리 계산해 보세요.</p>
-    <p class="s mute">영수증 원본·사진 필수. 일본에서 환급받은 금액과 관계없이 한국 세금은 따로 내요.</p></div>
-</div>
-</div></section>
 
 <section class="band alt" id="pack"><div class="wrap">
 <h2>준비물 체크리스트</h2>
@@ -298,33 +153,89 @@ footer b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--i
 <div class="grid ck" id="checks"></div>
 </div></section>
 
-<section class="band" id="help"><div class="wrap">
-<h2>비상 연락 · 매너 · 일본어</h2>
+<section class="band" id="plan"><div class="wrap">
+<h2>한눈에 보는 스케줄</h2>
+<p class="lead mute s"><span id="wxnow">날씨는 긴자 기준 실시간 예보예요.</span> 해는 16:30쯤 져요 → 바깥 구경은 오후 4시 전에!</p>
+<table class="stack sched"><thead><tr><th>날짜</th><th>날씨</th><th>오전</th><th>오후</th><th>저녁</th></tr></thead><tbody id="sched"></tbody></table>
+<p class="tip wear" id="wear"><b>옷차림</b> 12월 평년: 낮 12~14℃, 아침저녁 4~6℃. 경량 패딩 + 니트 + 목도리면 충분해요.</p>
+<h2 style="margin-top:44px">날짜별 상세 일정</h2>
+<div id="days"></div>
+</div></section>
+
+<section class="band alt" id="kamakura"><div class="wrap">
+<h2>가마쿠라 가는 법</h2>
+<p class="lead">후지사와로 들어가서 가마쿠라로 나오는 한 바퀴. <b>전부 Suica로 OK</b> (JR·에노덴 둘 다).</p>
+<div class="legend"><span><i style="background:var(--blue)"></i>JR</span><span><i style="background:var(--green)"></i>에노덴</span><span><i style="background:var(--red)"></i>내려서 구경</span></div>
+<div class="route" id="route" tabindex="0" aria-label="가마쿠라 이동 경로"></div>
+<div class="grid">
+  <div class="card"><h3>가는 길</h3><p><b>신바시</b> → JR 도카이도선 → <b>후지사와</b><br><span class="s mute">약 50분 · 약 1,000엔</span></p></div>
+  <div class="card"><h3>구경</h3><p>후지사와에서 <b>에노덴</b> 타고 가마쿠라 방향으로<br><span class="s mute">10~12분 간격 · 1일권(약 800엔)도 있지만 Suica로 충분</span></p></div>
+  <div class="card"><h3>오는 길</h3><p><b>가마쿠라</b> → JR 요코스카선 → <b>신바시</b><br><span class="s mute">약 55분 · 약 950엔 · 한 번에</span></p></div>
+</div>
+<p class="tip" style="margin-top:16px"><b>슬램덩크 건널목</b> 주민 생활도로라 인도에서 짧게 찍기.</p>
+</div></section>
+
+<section class="band" id="suica"><div class="wrap">
+<h2>Suica 교통카드</h2>
+<p class="lead">부모님 폰이 안드로이드라 <b>셋 다 실물 카드</b>. 1인 1장.</p>
+<div class="grid">
+  <div class="card"><h3>사는 곳</h3><p>하네다 <b>제3터미널 도착층</b> Welcome Suica 발매기<br><span class="s mute">줄 길면 게이큐 매표기에서 PASMO (똑같이 쓰임)</span></p></div>
+  <div class="card"><h3>충전</h3><p>처음 <b>3,000엔</b>, 가마쿠라 날 아침 <b>+2,000엔</b><br><span class="s mute">역 발매기·편의점에서 현금으로</span></p></div>
+  <div class="card"><h3>쓰는 곳</h3><p>지하철 · JR · 에노덴 · 편의점 · 자판기<br><span class="s mute">길찾기는 구글 지도, 지치면 GO 택시 앱</span></p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="airport"><div class="wrap">
+<h2>하네다 공항 ↔ 긴자</h2>
+<div class="grid">
+  <div class="card"><h3>도착 12/2 (수) 18:00</h3>
+    <ol><li>입국 — <b>Visit Japan Web QR</b> 3명</li><li>도착층에서 <b>Suica 3장</b></li><li><b>게이큐선</b> → 히가시긴자 (아사쿠사선 직통, 약 30분)</li><li>숙소 약 20:00</li></ol>
+    <p class="s mute">직통 아니면 센가쿠지에서 맞은편 환승 · <a href="https://www.google.com/maps/search/?api=1&query=MIMARU+TOKYO+GINZA">숙소 지도</a></p></div>
+  <div class="card"><h3>출발 12/5 (토) 20:05</h3>
+    <ol><li>오전 체크아웃, <b>짐 맡기기</b></li><li>16:30 짐 찾기</li><li>17:00 게이큐 → <b>제3터미널</b></li><li><b>17:30 도착</b> (면세 확인 때문에 일찍)</li></ol></div>
+  <div class="card"><h3>공항 선물</h3>
+    <ul><li>도쿄 바나나</li><li>로이스 생초콜릿</li><li>프레스 버터 샌드</li><li>킷캣 한정판</li></ul>
+    <p class="s mute">약·화장품은 시내 돈키호테가 더 쌈</p></div>
+</div>
+</div></section>
+
+<section class="band" id="tax"><div class="wrap">
+<h2>면세 받는 법</h2>
+<p class="lead">2026년 11월부터 <b>세금 내고 사서 → 출국 때 돌려받는</b> 방식.</p>
+<ol class="steps">
+  <li><div><h3>매장</h3><p><b>여권 실물</b> 보여주고 "택스프리". 환급 방법(카드 등) 꼭 물어보기.</p></div></li>
+  <li><div><h3>들고 가기</h3><p>뜯지 말고 영수증과 함께 <b>기내 가방</b>에.</p></div></li>
+  <li><div><h3>하네다 (짐 부치기 전)</h3><p>면세 단말기에 여권 찍기. <b>초록 = 끝</b>, <b>빨강 = 세관에 물건 보여주기</b>.</p></div></li>
+  <li><div><h3>환급</h3><p>매장이 정한 방법으로 입금. 영수증 사진 찍어두기.</p></div></li>
+</ol>
+<div class="grid" style="margin-top:20px">
+  <div class="card"><h3>한국 세관</h3><p>1인 면세 <b>800달러</b>. 넘으면 <b>자진신고</b> (세금 30% 감면, 최대 20만원). 안 하면 가산세 40%.</p>
+  <p class="s mute"><a href="https://www.customs.go.kr">관세청</a> 「여행자 휴대품 예상세액 조회」로 미리 계산</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="help"><div class="wrap">
+<h2>비상 연락 · 매너</h2>
 <div class="grid" style="margin-top:14px">
   <div class="card"><h3>전화번호</h3>
     <table><tbody>
       <tr><td>경찰</td><td class="n phone">110</td></tr>
       <tr><td>구급차·화재</td><td class="n phone">119</td></tr>
-      <tr><td>외교부 영사콜센터<br><span class="s mute">24시간 · 한국어</span></td><td class="n phone">+82-2-3210-0404</td></tr>
-    </tbody></table>
-    <p class="s mute" style="margin-top:10px">여권 잃어버리면 → 가까운 파출소(코반) 분실신고 → 주일 한국대사관 영사과. 여권 사진면은 미리 폰에 찍어두기.</p>
-    <p class="s mute">길 잃으면: 숙소 이름·주소 캡처를 택시 기사님께 보여주기.</p></div>
-  <div class="card"><h3>엄마 아빠, 이것만!</h3>
-    <ul><li>지하철 안에서 통화 X, 조용히</li><li>에스컬레이터는 <b>왼쪽에 서기</b> (도쿄 기준)</li><li>걸으면서 먹기 X · 길에 쓰레기통 거의 없음</li><li>팁 없음. 계산은 카운터의 작은 쟁반에</li><li>화장실에 손 건조기 없는 곳 많음 → 손수건</li><li>이자카야는 자릿세(오토시) 1인 300~600엔 붙을 수 있음</li><li>식당 줄은 가게 앞 종이에 이름 쓰고 기다리는 곳도 있음</li></ul></div>
-  <div class="card"><h3>일본어 한 마디</h3>
-    <table class="stack"><thead><tr><th>상황</th><th>일본어</th></tr></thead><tbody>
+      <tr><td>영사콜센터 (24시간)</td><td class="n phone">+82-2-3210-0404</td></tr>
+    </tbody></table></div>
+  <div class="card"><h3>매너</h3>
+    <ul><li>지하철 통화 X</li><li>에스컬레이터 <b>왼쪽</b>에 서기</li><li>쓰레기통 거의 없음 → 봉투</li><li>팁 없음, 계산은 쟁반에</li></ul></div>
+  <div class="card"><h3>일본어</h3>
+    <table class="stack"><thead><tr><th>뜻</th><th>일본어</th></tr></thead><tbody>
       <tr><td>3명이요</td><td><b>산닌 데스</b></td></tr>
       <tr><td>이거 주세요</td><td><b>코레 쿠다사이</b></td></tr>
-      <tr><td>계산해 주세요</td><td><b>오카이케 오네가이시마스</b></td></tr>
-      <tr><td>카드 돼요?</td><td><b>카도 다이죠부 데스카?</b></td></tr>
-      <tr><td>면세 되나요?</td><td><b>탁스 후리 데키마스카?</b></td></tr>
-      <tr><td>화장실 어디?</td><td><b>토이레 와 도코 데스카?</b></td></tr>
+      <tr><td>계산이요</td><td><b>오카이케 오네가이시마스</b></td></tr>
       <tr><td>감사합니다</td><td><b>아리가토 고자이마스</b></td></tr>
     </tbody></table></div>
 </div>
 </div></section>
 
-<footer><b>장가네 원정대, 무사히 다녀오기!</b>영업시간·마켓 일정·요금은 바뀔 수 있어요. 가기 전날 구글 지도에서 한 번 더 확인하기.</footer>
+<footer><b>장가네, 무사히 다녀오기!</b>영업시간·요금은 바뀔 수 있어요.</footer>
 
 <script>
 {
@@ -333,50 +244,48 @@ const load=k=>{try{return JSON.parse(localStorage.getItem(k)||'{}')}catch(e){ret
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 const DAYS=[
- {d:'2026-12-02',n:'1일차',t:'12/2 (수) · 도착 & 동네 탐방',items:[
-  ['13:30','김포공항 국제선 도착','출발 2시간 전. 여권 3개, 보조배터리는 기내 가방에.'],
-  ['15:50','OZ1045 이륙',''],
-  ['18:00','하네다 도착 → 입국','Visit Japan Web QR 준비 → 도착 로비에서 Suica 3장 구매.'],
-  ['18:50','게이큐선 → 히가시긴자','<a href="#airport">공항 → 긴자 가는 법</a>'],
-  ['20:00','미마루 긴자 체크인','짐만 던져두고 바로 출동.'],
-  ['20:30','근처에서 저녁','이자카야 · 라멘 · 우동 중 골라서. 유라쿠초 고가 밑(가도시타) 이자카야 골목도 분위기 최고.'],
-  ['21:30','편의점 털기','세븐 에그샌드, 로손 가라아게군, 패미마 패미치키, 푸딩. 내일 아침거리도.']],
-  tip:'첫날은 이동만으로 지쳐요. 저녁은 숙소 가까운 곳에서 짧게!'},
- {d:'2026-12-03',n:'2일차',t:'12/3 (목) · 가마쿠라 · 쇼난 바다',items:[
-  ['08:45','숙소 출발 → 신바시역','편의점 아침 먹고 출발. Suica 2,000엔씩 충전.'],
-  ['09:00','JR 도카이도선 → 후지사와','약 50분.'],
-  ['10:00','에노덴 → 쇼난해안공원','바다 + 에노시마 섬. 겨울 맑은 아침엔 후지산이 보이기도!'],
-  ['10:45','해변 따라 에노시마역 → 고시고에','에노덴이 찻길 한가운데를 달리는 구간. 사진 포인트.'],
-  ['11:30','점심 — 시라스동','고시고에·에노시마 명물 잔멸치 덮밥.'],
-  ['13:00','가마쿠라고교마에 — 슬램덩크 건널목','바다 + 건널목 + 지나가는 에노덴 한 컷. 인도에서 찍기.'],
-  ['14:00','(선택) 하세역 → 가마쿠라 대불','부모님 취향 저격 코스. 하세역에서 도보 7분.'],
-  ['15:00','가마쿠라역 → 고마치도리 → 쓰루가오카하치만궁','상점가 구경하며 15분 걷기. 해 지기 전(16:30) 본궁 계단 오르기.'],
-  ['16:45','JR 요코스카선 → 신바시','약 55분, 한 번에.'],
-  ['18:30','긴자에서 든든한 저녁','야키토리 · 스키야키 · 돈카츠 추천.']],
-  tip:'하루 2만보 찍는 날. 운동화 필수, 바닷바람 세니 목도리·경량패딩 챙기기.'},
- {d:'2026-12-04',n:'3일차',t:'12/4 (금) · 츠키지 · 긴자 쇼핑 · 크리스마스 마켓',items:[
-  ['06:30','츠키지로 출발','숙소에서 가까워요 (지하철 1~2정거장 or 도보).'],
-  ['07:00','스시 「시겐」 오픈런','전날 밤 영업시간·휴무 재확인! 줄 서는 동안 부모님은 근처 카페 대기도 OK.'],
-  ['08:30','츠키지 장외시장 구경','타마고야키 꼬치, 생굴, 딸기 찹쌀떡. 대부분 오후 2시면 닫아요.'],
-  ['10:30','숙소 복귀 · 낮잠','새벽부터 달렸으니 충전 타임.'],
-  ['13:00','긴자 쇼핑','그라프 긴자 · 애플 긴자 · 백화점 지하 식품관. <a href="#tax">면세 받는 법</a> 꼭 보고 가기!'],
-  ['17:30','히비야선 → 롯폰기','약 10분.'],
-  ['18:00','롯폰기 힐즈 크리스마스 마켓','뱅쇼(글뤼바인)·독일 소시지·오너먼트. 옆 케야키자카 일루미네이션 + 도쿄타워 뷰.'],
-  ['20:00','저녁 후 숙소','마켓에서 먹거나 롯폰기에서.']],
-  tip:'크리스마스 마켓 날짜·운영시간은 매년 달라요. 가기 전 공식 사이트 확인!'},
- {d:'2026-12-05',n:'4일차',t:'12/5 (토) · 마지막 날 (미정 → 추천 코스)',items:[
+ {d:'2026-12-02',n:'1일차',t:'12/2 (수) · 도착',items:[
+  ['13:30','김포공항 도착','보조배터리는 기내 가방에'],
+  ['15:50','OZ1045 출발',''],
+  ['18:00','하네다 도착','Suica 3장 사기'],
+  ['18:50','게이큐선 → 히가시긴자',''],
+  ['20:00','미마루 긴자 체크인',''],
+  ['20:30','저녁 — 이자카야 / 라멘 / 우동','숙소 근처'],
+  ['21:30','편의점','에그샌드 · 가라아게 · 푸딩']],
+  tip:'첫날 저녁은 숙소 근처에서 짧게.'},
+ {d:'2026-12-03',n:'2일차',t:'12/3 (목) · 가마쿠라',items:[
+  ['08:45','신바시역 출발','Suica +2,000엔 충전'],
+  ['10:00','쇼난해안공원','바다 + 에노시마 섬'],
+  ['10:45','에노시마 → 고시고에','찻길 달리는 에노덴'],
+  ['11:30','점심 — 일본식 정식','생선구이·시라스 정식'],
+  ['13:00','슬램덩크 건널목','가마쿠라고교마에역'],
+  ['14:00','(선택) 가마쿠라 대불','하세역'],
+  ['15:00','쓰루가오카하치만궁','고마치도리 걸어서'],
+  ['16:45','JR → 신바시','약 55분'],
+  ['18:30','저녁 — 야키니쿠','예약 추천']],
+  tip:'많이 걷는 날. 운동화·목도리 필수.'},
+ {d:'2026-12-04',n:'3일차',t:'12/4 (금) · 츠키지 · 긴자 · 롯폰기',items:[
+  ['08:45','츠키지 장외시장','달걀말이 꼬치 조금만'],
+  ['09:15','시겐 줄 서기','10시 오픈'],
+  ['10:00','점심 — 스시 「시겐」',''],
+  ['11:30','숙소에서 휴식',''],
+  ['13:30','긴자 쇼핑','그라프 · 애플 · 백화점 · <a href="#tax">면세</a>'],
+  ['17:30','히비야선 → 롯폰기','약 10분'],
+  ['18:00','저녁 — 크리스마스 마켓','롯폰기 힐즈 · 소시지 · 뱅쇼 · 도쿄타워 뷰']],
+  tip:'크리스마스 마켓 운영시간은 가기 전 확인.'},
+ {d:'2026-12-05',n:'4일차',t:'12/5 (토) · 마지막 날',items:[
   ['11:00','체크아웃 · 짐 맡기기',''],
+  ['12:00','점심 — 냉우동',''],
   ['16:30','숙소에서 짐 찾기',''],
-  ['17:00','게이큐 직통 → 하네다 제3터미널','<a href="#airport">출발 동선</a>'],
-  ['17:30','공항 도착 · 면세 확인','<a href="#tax">면세 절차</a>'],
-  ['20:05','OZ1035 이륙 → 김포','']],
+  ['17:00','게이큐 → 하네다 제3터미널',''],
+  ['20:05','OZ1035 출발 → 김포','']],
   opts:[
-   ['A. 아사쿠사 (추천)','히가시긴자에서 아사쿠사선 한 번에 약 15분. 센소지·나카미세 상점가 — 부모님 만족도 최고. 토요일이라 오전 일찍!'],
-   ['B. 도쿄역 · 황거','붉은 벽돌 도쿄역, 황거 히가시교엔 정원 산책(토요일 개방), 지하 캐릭터 스트리트.'],
-   ['C. 긴자 보행자 천국','토요일 오후 중앙로가 차 없는 거리로. 못 다한 쇼핑·돈키호테·드럭스토어 마무리.']]}
+   ['아사쿠사 (추천)','센소지 · 나카미세. 아사쿠사선 한 번에 15분'],
+   ['도쿄역 · 황거','붉은 벽돌 역사 · 정원 산책'],
+   ['긴자 보행자 천국','토요일 차 없는 거리 · 마무리 쇼핑']]}
 ];
 const t=new Date(),ymd=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
-$('days').innerHTML=DAYS.map(x=>`<article class="day${x.d===ymd?' today':''}">
+$('days').innerHTML=DAYS.map(x=>`<article class="day${x.d===ymd?' today':''}" id="day${x.d.slice(-1)}">
  <div class="dh"><span class="dn">${x.n}</span><h3>${x.t}</h3>${x.d===ymd?'<b style="color:var(--red)">오늘!</b>':''}</div>
  <ul class="tl">${x.items.map(i=>`<li><span class="tm">${i[0]}</span><div><b>${i[1]}</b>${i[2]?`<div class="s mute">${i[2]}</div>`:''}</div></li>`).join('')}</ul>
  ${x.opts?`<div class="opt">${x.opts.map(o=>`<div><h3>${o[0]}</h3><p class="s">${o[1]}</p></div>`).join('')}</div>`:''}
@@ -387,26 +296,29 @@ const diff=Math.round((new Date(2026,11,2)-new Date(t.getFullYear(),t.getMonth()
 $('dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':diff>-4?(1-diff)+'일차':'완주!';
 $('dsub').textContent=diff>0?'출발까지':diff===0?'오늘 출발!':diff>-4?'여행 중':'다녀왔어요';
 
-const WX=c=>c===0?['맑음','sun']:c<=2?['구름 조금','part']:c===3?['흐림','cloud']:c<=48?['안개','cloud']:c<=67||(c>=80&&c<=82)?['비','rain']:c<=77||c===85||c===86?['눈','snow']:['뇌우','rain'];
-const ICON={sun:'<circle cx="28" cy="28" r="13" fill="#f2a23a"/>',part:'<circle cx="22" cy="22" r="11" fill="#f2a23a"/><ellipse cx="32" cy="36" rx="17" ry="10" fill="#c9ced8"/>',cloud:'<ellipse cx="28" cy="32" rx="20" ry="12" fill="#aab1bf"/><circle cx="22" cy="26" r="10" fill="#aab1bf"/>',rain:'<ellipse cx="28" cy="24" rx="19" ry="11" fill="#8f97a8"/><path d="M18 40l-3 8M28 40l-3 8M38 40l-3 8" stroke="#3b82c4" stroke-width="3" stroke-linecap="round"/>',snow:'<ellipse cx="28" cy="24" rx="19" ry="11" fill="#aab1bf"/><circle cx="18" cy="44" r="3" fill="#8fb0ea"/><circle cx="28" cy="46" r="3" fill="#8fb0ea"/><circle cx="38" cy="44" r="3" fill="#8fb0ea"/>'};
+const OV=[
+ ['','15:50 김포 출발','<b>이자카야 / 라멘</b> · 편의점'],
+ ['쇼난해안공원 · 고시고에<br><b>점심 일본식 정식</b>','슬램덩크 건널목 · 하치만궁','<b>야키니쿠</b>'],
+ ['츠키지 시장<br><b>10:00 시겐 스시</b>','긴자 쇼핑','<b>크리스마스 마켓</b>'],
+ ['자유 (아사쿠사 추천)','<b>점심 냉우동</b>','20:05 하네다 출발']];
 const WN=['일','월','화','수','목','금','토'];
-fetch('https://api.open-meteo.com/v1/forecast?latitude=35.67&longitude=139.77&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&start_date=2026-12-02&end_date=2026-12-05')
+const ICON={sun:'<circle cx="28" cy="28" r="13" fill="#f2a23a"/>',part:'<circle cx="22" cy="22" r="11" fill="#f2a23a"/><ellipse cx="32" cy="36" rx="17" ry="10" fill="#c9ced8"/>',cloud:'<ellipse cx="28" cy="32" rx="20" ry="12" fill="#aab1bf"/><circle cx="22" cy="26" r="10" fill="#aab1bf"/>',rain:'<ellipse cx="28" cy="24" rx="19" ry="11" fill="#8f97a8"/><path d="M18 40l-3 8M28 40l-3 8M38 40l-3 8" stroke="#3b82c4" stroke-width="3" stroke-linecap="round"/>',snow:'<ellipse cx="28" cy="24" rx="19" ry="11" fill="#aab1bf"/><circle cx="18" cy="44" r="3" fill="#8fb0ea"/><circle cx="28" cy="46" r="3" fill="#8fb0ea"/><circle cx="38" cy="44" r="3" fill="#8fb0ea"/>'};
+const sky=(code,cc,pp)=>{if(code>=71&&code<=77||code===85||code===86)return['눈','snow'];if(pp>=50||(code>=61&&code<=67)||(code>=80&&code<=82)||code>=95)return['비','rain'];return cc<30?['맑음','sun']:cc<60?['구름 조금','part']:['흐림','cloud']};
+const rowsHTML=W=>DAYS.map((x,i)=>{const dt=new Date(x.d+'T00:00'),w=W&&W[i];
+ return `<tr class="${x.d===ymd?'today':''}"><td><a href="#day${i+2}">${dt.getMonth()+1}/${dt.getDate()} (${WN[dt.getDay()]})</a><small>${x.n}${x.d===ymd?' · 오늘':''}</small></td><td>${w?`<span class="wc"><svg viewBox="0 0 56 56" aria-hidden="true">${ICON[w.i]}</svg><span><b>${w.t} ${w.mx}° / ${w.mn}°</b><small>비 ${w.pp}%</small></span></span>`:'<span class="mute">-</span>'}</td>${OV[i].map(c=>`<td>${c}</td>`).join('')}</tr>`}).join('');
+$('sched').innerHTML=rowsHTML();
+fetch('https://api.open-meteo.com/v1/forecast?latitude=35.67&longitude=139.77&current=temperature_2m,cloud_cover,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,cloud_cover_mean&timezone=Asia%2FTokyo&start_date=2026-12-02&end_date=2026-12-05')
 .then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
- const c=d.current;if(c){const w=WX(c.weather_code);$('wxnow').textContent='지금 긴자: '+Math.round(c.temperature_2m)+'℃ · '+w[0]}
+ const c=d.current;if(c)$('wxnow').textContent='지금 긴자 '+Math.round(c.temperature_2m)+'℃ · '+sky(c.weather_code,c.cloud_cover,0)[0]+'.';
  const D=d.daily;let lo=99,rain=0;
- $('wx').innerHTML=D.time.map((tm,i)=>{const w=WX(D.weather_code[i]),dt=new Date(tm+'T00:00'),mn=Math.round(D.temperature_2m_min[i]),mx=Math.round(D.temperature_2m_max[i]),pp=D.precipitation_probability_max[i];lo=Math.min(lo,mn);if(pp>=50)rain=1;
-  return `<div class="wd${tm===ymd?' today':''}"><svg viewBox="0 0 56 56" aria-hidden="true">${ICON[w[1]]}</svg><b>${dt.getMonth()+1}/${dt.getDate()} (${WN[dt.getDay()]}) · ${w[0]}</b><span class="tp">${mx}℃ <span>/ ${mn}℃</span></span><small>비 올 확률 ${pp??'-'}%</small></div>`}).join('');
- $('wear').innerHTML='<b>옷차림</b> 여행 중 최저 '+lo+'℃. '+(lo<=3?'꽤 추워요 — 패딩·장갑·목도리 필수.':lo<=7?'경량 패딩 + 니트 + 목도리 추천.':'니트에 가벼운 겉옷이면 충분.')+(rain?' 비 예보가 있는 날이 있어요 — 접이식 우산 챙기기 (편의점 비닐우산도 500엔대).':' 비 소식은 거의 없어요.');
-}).catch(()=>{$('wxnow').textContent='지금은 예보를 못 불러왔어요. 아래 평년 날씨를 참고하세요.'});
+ const W=D.time.map((tm,i)=>{const pp=D.precipitation_probability_max[i]??0,s=sky(D.weather_code[i],D.cloud_cover_mean[i]??50,pp),mn=Math.round(D.temperature_2m_min[i]);lo=Math.min(lo,mn);if(s[1]==='rain')rain=1;return{t:s[0],i:s[1],mx:Math.round(D.temperature_2m_max[i]),mn,pp}});
+ $('sched').innerHTML=rowsHTML(W);
+ $('wear').innerHTML='<b>옷차림</b> 여행 중 최저 '+lo+'℃. '+(lo<=3?'꽤 추워요 — 패딩·장갑·목도리 필수.':lo<=7?'경량 패딩 + 니트 + 목도리 추천.':'니트에 가벼운 겉옷이면 충분. 아침저녁용 얇은 패딩 하나.')+(rain?' 비 예보가 있는 날이 있어요 — 접이식 우산 챙기기.':' 비 소식은 거의 없어요.');
+}).catch(()=>{});
 
 const R=[['신바시','JR 출발','jr'],['후지사와','환승','jr'],['쇼난해안공원','바다 산책','hi'],['에노시마','걸어서',''],['고시고에','찻길 전철','hi'],['가마쿠라<br>고교마에','슬램덩크','hi'],['하세','대불(선택)',''],['가마쿠라','하치만궁','hi'],['신바시','JR 복귀','jr']];
 $('route').innerHTML=R.map((r,i)=>`<div class="st ${r[2]}${i===8?' jr':''}"><div class="dot">${i+1}</div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('');
 
-const SP=[['하네다 도착','첫 Suica 삑'],['편의점 털기','에그샌드 필수'],['이자카야','첫날 건배'],['쇼난해안공원','바다 + 에노시마'],['에노덴','찻길 달리는 전철'],['시라스동','잔멸치 덮밥'],['슬램덩크 건널목','그 장면 재현'],['쓰루가오카하치만궁','소원 빌기'],['시겐 오픈런','아침 스시'],['츠키지 타마고야키','달걀말이 꼬치'],['애플 긴자','구경만 할까?'],['그라프 긴자','반짝반짝'],['크리스마스 마켓','뱅쇼 한 잔'],['도쿄타워 야경','롯폰기에서'],['하네다 과자 쇼핑','도쿄 바나나'],['무사 귀국','다들 고생했어요']];
-const SK='jang-japan-stamps';const SS=load(SK);
-$('stamps').innerHTML=SP.map((s,i)=>`<button type="button" class="sp" data-i="${i}" aria-pressed="${!!SS[i]}"><b>${s[0]}</b><small>${s[1]}</small><span class="stamp">완료</span></button>`).join('');
-const sc=()=>{$('score').textContent=Object.values(SS).filter(Boolean).length+' / '+SP.length+' 도장'};
-$('stamps').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const i=b.dataset.i;SS[i]=!SS[i];b.setAttribute('aria-pressed',SS[i]);save(SK,SS);sc()});sc();
 
 const C=[
  ['서류 · 돈',[['여권 3개','유효기간 6개월 이상 남았는지'],['여권 사진면 캡처','분실 대비, 가족 단톡방에도'],['항공권 e티켓 3명','아시아나 앱/메일'],['숙소 예약 확인서','주소 일본어 캡처 — 택시용'],['Visit Japan Web 등록','3명 각각 QR 만들어 캡처'],['엔화 현금','1인 3~5만엔 (Suica 충전·작은 가게용)'],['트래블 카드 / 해외결제 카드','트래블월렛·트래블로그 등, 1인 1장'],['예비 신용카드 1장','카드 분실·인식 오류 대비'],['여행자 보험','3명 모두 가입']]],
