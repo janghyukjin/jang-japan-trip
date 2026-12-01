@@ -60,6 +60,15 @@ nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:10
 nav a:hover{background:var(--card)}
 .scroll{overflow-x:auto}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* schedule table */
+.sched{margin-bottom:16px}.sched th{background:var(--card)}
+.sched td{font-size:15px}.sched td:first-child{white-space:nowrap}
+.sched td:first-child a{font-family:Jua,sans-serif;font-size:19px;text-decoration:none;color:var(--ink)}
+.sched td:first-child small{display:block;color:var(--red);font-weight:700}
+.wc{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}.wc svg{width:34px;height:34px;flex:none}
+.wc b{font-size:15px}.wc small{display:block;color:var(--mute);font-size:13px}
+.sched tr.today td{background:var(--tip)}
+.wear{margin:0}
 /* days */
 .day{border:2px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden;background:var(--bg)}
 .day.today{border-color:var(--red);box-shadow:0 0 0 4px var(--tip)}
