@@ -6,7 +6,7 @@
 <title>장가네 일본여행</title>
 <meta name="description" content="장가네 도쿄 원정기 2026 — 일정, 교통, 준비물, 면세까지">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 가족 단톡방처럼 유쾌하지만, 부모님 폰에서도 또박또박 읽히는 큰 글씨
    IDEA: 일본 기차표 + 여행 도장 수첩 — "장가네 원정대" 승차권과 스탬프 랠리
@@ -19,10 +19,10 @@
 --card:light-dark(#f6f3ee,#1c1f27);--line:light-dark(#e4e0d8,#2c303b);--tip:light-dark(#fff0ec,#2a1b1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Noto Sans KR","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 a{color:var(--blue)}
-h1,h2,.dn,.big,.jua{font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400}
+h1,h2,.dn,.big,.jua{font-family:"Jua","Noto Sans KR","Noto Sans JP",sans-serif;font-weight:400}
 h1{font-size:clamp(40px,8vw,72px);line-height:1.02;margin:0 0 12px;text-wrap:balance}
 h2{font-size:clamp(28px,4.5vw,38px);line-height:1.1;margin:0 0 8px}
 h2+p.lead{margin-bottom:20px}
@@ -131,6 +131,25 @@ footer b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--i
  .stub{border-left:0;border-top:3px dashed #d8d2c6;flex-direction:row;justify-content:space-between;text-align:left;padding:14px 20px}
  .tl li{grid-template-columns:3.9em minmax(0,1fr)}.tm{font-size:18px}
  table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:5.5em;margin-inline-start:-6em;color:var(--mute);font-size:13px}}
+@media print{
+ :root{color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:10mm}
+ body{font-size:12px;line-height:1.45}nav,#reset,.prog,#pack .lead{display:none!important}
+ .band{padding:10px 0}.alt{background:none}.alt .card,.card{background:#f6f3ee}
+ .hero{padding:18px 16px;border-radius:12px}.ticket{margin-top:14px}
+ h2{font-size:24px;break-after:avoid;margin-bottom:6px}h3{font-size:15px}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.card{padding:10px 12px}
+ .ck label{padding:3px 0;min-height:0;gap:8px}.ck input{width:14px;height:14px}.ck em{font-size:11px}
+ .tl{padding:2px 14px 6px}.tl li{padding:5px 0}.tm{font-size:15px}.tl b{font-size:14px}
+ .dh{padding:8px 14px}.day{margin-bottom:10px}
+ .card,.steps li,.tl li,.sched tr,.ticket,.dh{break-inside:avoid}
+ .steps{gap:6px}.steps li{padding:8px;grid-template-columns:32px minmax(0,1fr)}.steps li::before{width:32px;height:32px;font-size:17px}
+ #suica{break-before:page}
+ .s,.lead,.card p.s{font-size:11.5px!important}.sign{font-size:11px}
+ #help .grid{grid-template-columns:1.3fr 1fr 1fr}.phone{font-size:15px}#help td{font-size:12px;padding:6px 4px}
+ .route{overflow:visible}.st{width:78px}.st b{font-size:12px}
+ a{color:inherit;text-decoration:none}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -324,7 +343,7 @@ const DAYS=[
    ['도쿄역 · 황거','붉은 벽돌 역사 · 정원 산책'],
    ['긴자 보행자 천국','토요일 차 없는 거리 · 마무리 쇼핑']]}
 ];
-const t=new Date(),ymd=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const PDF=location.hash==='#pdf';const t=new Date(),ymd=PDF?'':t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
 $('days').innerHTML=DAYS.map(x=>`<article class="day${x.d===ymd?' today':''}" id="day${x.d.slice(-1)}">
  <div class="dh"><span class="dn">${x.n}</span><h3>${x.t}</h3>${x.d===ymd?'<b style="color:var(--red)">오늘!</b>':''}</div>
  <ul class="tl">${x.items.map(i=>`<li><span class="tm">${i[0]}</span><div><b>${i[1]}</b>${i[2]?`<div class="s mute">${i[2]}</div>`:''}</div></li>`).join('')}</ul>
@@ -333,8 +352,8 @@ $('days').innerHTML=DAYS.map(x=>`<article class="day${x.d===ymd?' today':''}" id
 </article>`).join('');
 
 const diff=Math.round((new Date(2026,11,2)-new Date(t.getFullYear(),t.getMonth(),t.getDate()))/864e5);
-$('dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':diff>-4?(1-diff)+'일차':'완주!';
-$('dsub').textContent=diff>0?'출발까지':diff===0?'오늘 출발!':diff>-4?'여행 중':'다녀왔어요';
+if(PDF){$('dday').textContent='12.2–12.5';$('dsub').textContent='3박 4일'}else{$('dday').textContent=diff>0?'D-'+diff:diff===0?'D-DAY':diff>-4?(1-diff)+'일차':'완주!';
+$('dsub').textContent=diff>0?'출발까지':diff===0?'오늘 출발!':diff>-4?'여행 중':'다녀왔어요';}
 
 const OV=[
  ['','15:50 김포 출발','<b>이자카야 / 라멘</b> · 편의점'],
