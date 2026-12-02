@@ -69,6 +69,9 @@ nav a:hover{background:var(--card)}
 .wc b{font-size:15px}.wc small{display:block;color:var(--mute);font-size:13px}
 .sched tr.today td{background:var(--tip)}
 .wear{margin:0}
+.sign{display:inline-block;background:#1f3a68;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:1px 8px;margin:1px 0;white-space:nowrap}
+.sign.red{background:#d23a2f}.sign.green{background:#2e8b57}
+.flow{padding-left:1.3em;margin:6px 0 10px}.flow li{margin-bottom:8px}
 /* days */
 .day{border:2px solid var(--line);border-radius:18px;margin-bottom:22px;overflow:hidden;background:var(--bg)}
 .day.today{border-color:var(--red);box-shadow:0 0 0 4px var(--tip)}
@@ -152,7 +155,7 @@ footer b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--i
 </header>
 
 <nav aria-label="바로가기"><div class="scroll">
-  <a href="#pack">준비물</a><a href="#plan">스케줄</a><a href="#kamakura">가마쿠라</a><a href="#suica">Suica</a><a href="#airport">공항</a><a href="#tax">면세·세관</a><a href="#help">비상·매너</a>
+  <a href="#pack">준비물</a><a href="#plan">스케줄</a><a href="#suica">Suica</a><a href="#airport">공항</a><a href="#kamakura">가마쿠라</a><a href="#tax">면세·세관</a><a href="#help">비상·매너</a>
 </div></nav>
 
 <section class="band alt" id="pack"><div class="wrap">
@@ -171,41 +174,69 @@ footer b{font-family:Jua,sans-serif;font-weight:400;font-size:22px;color:var(--i
 <div id="days"></div>
 </div></section>
 
-<section class="band alt" id="kamakura"><div class="wrap">
-<h2>가마쿠라 가는 법</h2>
-<p class="lead">후지사와로 들어가서 가마쿠라로 나오는 한 바퀴. <b>전부 Suica로 OK</b> (JR·에노덴 둘 다).</p>
-<div class="legend"><span><i style="background:var(--blue)"></i>JR</span><span><i style="background:var(--green)"></i>에노덴</span><span><i style="background:var(--red)"></i>내려서 구경</span></div>
-<div class="route" id="route" tabindex="0" aria-label="가마쿠라 이동 경로"></div>
+<section class="band alt" id="suica"><div class="wrap">
+<h2>Suica 사는 법 (하네다 도착하자마자)</h2>
+<p class="lead">셋 다 <b>실물 카드</b>, 1인 1장. 한 사람이 기계에서 3장 연달아 사면 돼요. <b>엔화 현금</b> 준비!</p>
 <div class="grid">
-  <div class="card"><h3>가는 길</h3><p><b>신바시</b> → JR 도카이도선 → <b>후지사와</b><br><span class="s mute">약 50분 · 약 1,000엔</span></p></div>
-  <div class="card"><h3>구경</h3><p>후지사와에서 <b>에노덴</b> 타고 가마쿠라 방향으로<br><span class="s mute">10~12분 간격 · 1일권(약 800엔)도 있지만 Suica로 충분</span></p></div>
-  <div class="card"><h3>오는 길</h3><p><b>가마쿠라</b> → JR 요코스카선 → <b>신바시</b><br><span class="s mute">약 55분 · 약 950엔 · 한 번에</span></p></div>
-</div>
-<p class="tip" style="margin-top:16px"><b>슬램덩크 건널목</b> 주민 생활도로라 인도에서 짧게 찍기.</p>
-</div></section>
-
-<section class="band" id="suica"><div class="wrap">
-<h2>Suica 교통카드</h2>
-<p class="lead">부모님 폰이 안드로이드라 <b>셋 다 실물 카드</b>. 1인 1장.</p>
-<div class="grid">
-  <div class="card"><h3>사는 곳</h3><p>하네다 <b>제3터미널 도착층</b> Welcome Suica 발매기<br><span class="s mute">줄 길면 게이큐 매표기에서 PASMO (똑같이 쓰임)</span></p></div>
-  <div class="card"><h3>충전</h3><p>처음 <b>3,000엔</b>, 가마쿠라 날 아침 <b>+2,000엔</b><br><span class="s mute">역 발매기·편의점에서 현금으로</span></p></div>
-  <div class="card"><h3>쓰는 곳</h3><p>지하철 · JR · 에노덴 · 편의점 · 자판기<br><span class="s mute">길찾기는 구글 지도, 지치면 GO 택시 앱</span></p></div>
+  <div class="card"><h3>① 어디서?</h3>
+    <p>입국심사·세관 나오면 <b>2층 도착 로비</b>.</p>
+    <p>표지판 <span class="sign">モノレール Tokyo Monorail</span> 쪽 → 모노레일 매표기 옆 <b>Welcome Suica 전용 발매기</b>.</p>
+    <p class="s mute">줄이 길면 → 바로 옆 <span class="sign red">京急 Keikyu</span> 입구 매표기에서 <b>PASMO</b> 사기. 똑같이 쓰이고, 어차피 게이큐 타러 가니 동선도 좋아요.</p></div>
+  <div class="card"><h3>② 기계 누르는 순서</h3>
+    <ol class="flow"><li>화면에서 <b>한국어/English</b> 선택</li><li><b>Welcome Suica</b> 구매</li><li>금액 <b>3,000엔</b> 선택</li><li>현금 넣기 → 카드 + 안내 종이 나옴</li><li>3명분 반복</li></ol>
+    <p class="s mute">Welcome Suica는 보증금 없음, 28일 사용. PASMO는 보증금 500엔 포함.</p></div>
+  <div class="card"><h3>③ 충전 · 쓰는 곳</h3>
+    <p>역 매표기 <span class="sign">チャージ Charge</span> 버튼 → 카드 넣고 현금. 편의점 계산대에서도 "스이카 차지".</p>
+    <p>지하철 · JR · 에노덴 · 편의점 · 자판기 <b>전부 OK</b>. 개찰구 파란 동그라미에 "삑".</p>
+    <p class="s mute">잔액 부족하면 개찰구에서 막혀요 → 개찰구 옆 <span class="sign">精算機</span>(정산기)에서 충전.</p></div>
 </div>
 </div></section>
 
-<section class="band alt" id="airport"><div class="wrap">
-<h2>하네다 공항 ↔ 긴자</h2>
+<section class="band" id="airport"><div class="wrap">
+<h2>하네다 ↔ 숙소</h2>
 <div class="grid">
-  <div class="card"><h3>도착 12/2 (수) 18:00</h3>
-    <ol><li>입국 — <b>Visit Japan Web QR</b> 3명</li><li>도착층에서 <b>Suica 3장</b></li><li><b>게이큐선</b> → 히가시긴자 (아사쿠사선 직통, 약 30분)</li><li>숙소 약 20:00</li></ol>
-    <p class="s mute">직통 아니면 센가쿠지에서 맞은편 환승 · <a href="https://www.google.com/maps/search/?api=1&query=MIMARU+TOKYO+GINZA">숙소 지도</a></p></div>
-  <div class="card"><h3>출발 12/5 (토) 20:05</h3>
-    <ol><li>오전 체크아웃, <b>짐 맡기기</b></li><li>16:30 짐 찾기</li><li>17:00 게이큐 → <b>제3터미널</b></li><li><b>17:30 도착</b> (면세 확인 때문에 일찍)</li></ol></div>
+  <div class="card"><h3>도착 날 · 공항 → 긴자</h3>
+    <ol class="flow">
+      <li>Suica 산 다음 <span class="sign red">京急線 Keikyu Line</span> 표지 따라 개찰구, Suica 찍고 통과</li>
+      <li>전광판 행선지가 <b>押上 · 青砥 · 京成高砂 · 成田空港 · 印旛日本医大</b> 중 하나인 열차 타기 → <b>갈아타기 없이</b> 긴자까지</li>
+      <li><b>横浜 · 逗子 · 浦賀</b> 등은 반대 방향이라 X. 헷갈리면 역무원에게 "히가시긴자?"</li>
+      <li><b>히가시긴자(東銀座)</b> 하차 · 약 30분 · 약 600엔</li>
+      <li>출구는 구글 지도에서 숙소 찍고 안내대로</li>
+    </ol>
+    <p class="s mute">숙소 가장 가까운 역은 <a href="https://www.google.com/maps/search/?api=1&query=MIMARU+TOKYO+GINZA">구글 지도</a>로 꼭 확인. 피곤하면 택시 약 6,000~8,000엔대.</p></div>
+  <div class="card"><h3>마지막 날 · 긴자 → 공항</h3>
+    <ol class="flow">
+      <li>16:30 숙소에서 짐 찾기</li>
+      <li>히가시긴자역 <span class="sign">都営浅草線 Asakusa Line</span> → <span class="sign">西馬込・羽田空港方面</span> 승강장</li>
+      <li>행선지 <b>羽田空港</b> 열차 타기 (직통). 다른 행이면 센가쿠지에서 환승</li>
+      <li><b>羽田空港第3ターミナル</b> (제3터미널) 하차 · 약 30분</li>
+      <li>에스컬레이터로 <b>3층 출국장</b> · <b>17:30 도착</b> 목표</li>
+    </ol>
+    <p class="s mute">면세 환급 받을 물건 있으면 짐 부치기 전에 면세 단말기부터.</p></div>
   <div class="card"><h3>공항 선물</h3>
     <ul><li>도쿄 바나나</li><li>로이스 생초콜릿</li><li>프레스 버터 샌드</li><li>킷캣 한정판</li></ul>
     <p class="s mute">약·화장품은 시내 돈키호테가 더 쌈</p></div>
 </div>
+</div></section>
+
+<section class="band alt" id="kamakura"><div class="wrap">
+<h2>가마쿠라 가는 법 (둘째 날)</h2>
+<p class="lead">후지사와로 들어가서 가마쿠라로 나오는 한 바퀴. <b>전부 Suica로 OK</b>. 아침에 1인 <b>+2,000엔</b> 충전하고 출발.</p>
+<div class="legend"><span><i style="background:var(--blue)"></i>JR</span><span><i style="background:var(--green)"></i>에노덴</span><span><i style="background:var(--red)"></i>내려서 구경</span></div>
+<div class="route" id="route" tabindex="0" aria-label="가마쿠라 이동 경로"></div>
+<ol class="steps">
+  <li><div><h3>신바시역까지</h3><p>숙소에서 걸어서 10~15분 (또는 택시 기본요금). JR 개찰구로 들어가기.</p></div></li>
+  <li><div><h3>JR 도카이도선 타기 (약 50분)</h3><p>표지 <span class="sign">東海道線 Tokaido Line</span> 따라가서 <span class="sign">横浜・小田原方面</span> 승강장. 행선지 <b>小田原 · 熱海 · 平塚 · 国府津</b> 다 OK. <b>藤沢(후지사와)</b>에서 내려요.</p>
+    <p class="s mute">주의: 지하의 「横須賀線」은 후지사와에 안 서요. 「特急」(특급)은 별도 표 필요 → 타지 않기. 2층 초록 칸(그린차)은 추가요금.</p></div></li>
+  <li><div><h3>후지사와에서 에노덴 갈아타기</h3><p>JR 개찰구 나와서 <span class="sign">南口 South Exit</span> → 육교(보행 데크) 건너 <b>ODAKYU 쇼난 GATE 건물 2층</b>에 에노덴 역. 표지 <span class="sign green">江ノ電 Enoden</span> 따라가면 돼요. Suica 찍고 탑승 (종점이라 오는 열차 아무거나).</p></div></li>
+  <li><div><h3>쇼난해안공원 (4번째 역)</h3><p><b>湘南海岸公園</b> 하차 → 바다 쪽으로 걸어 5분. 구경 후 해변 따라 <b>江ノ島(에노시마)역</b>까지 걸어가거나 다시 에노덴.</p></div></li>
+  <li><div><h3>에노시마 → 고시고에</h3><p>두 역 사이에서 에노덴이 <b>찻길 한가운데</b>를 달려요. 걸어서 5분. <b>腰越(고시고에)</b>에서 다시 탑승.</p></div></li>
+  <li><div><h3>슬램덩크 건널목</h3><p>다음 역 <b>鎌倉高校前(가마쿠라고교마에)</b> 하차 → 역 바로 옆 건널목. 인도에서 짧게 찍기.</p></div></li>
+  <li><div><h3>(선택) 대불 → 가마쿠라역</h3><p><b>長谷(하세)</b> 하차 → 대불 도보 7분. 다시 에노덴 타고 종점 <b>鎌倉(가마쿠라)</b>.</p></div></li>
+  <li><div><h3>쓰루가오카하치만궁</h3><p>가마쿠라역 <span class="sign">東口 East Exit</span> → 빨간 도리이 옆 <b>고마치도리</b> 상점가로 걸어서 15분.</p></div></li>
+  <li><div><h3>JR 요코스카선으로 귀환 (약 55분)</h3><p>가마쿠라역 JR 개찰구 → <span class="sign">横須賀線 Yokosuka Line</span> <span class="sign">横浜・東京方面</span> 승강장. 행선지 <b>東京 · 千葉 · 成田空港</b> 등 다 OK. <b>新橋(신바시)</b> 하차 (지하 승강장 → 출구 표지 따라 지상으로).</p></div></li>
+</ol>
+<p class="tip" style="margin-top:16px"><b>헷갈리면</b> 구글 지도 길찾기에 다음 목적지 입력 → 탈 열차·승강장·출구까지 나와요. 역무원에게 목적지 한자를 보여줘도 OK.</p>
 </div></section>
 
 <section class="band" id="tax"><div class="wrap">
